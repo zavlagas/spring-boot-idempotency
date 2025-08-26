@@ -1,6 +1,4 @@
 # Auto-configuration imports for Spring Boot Idempotency Starter
-# This file will contain the fully qualified class names of auto-configuration classes
-# when they are implemented
+# This file contains the fully qualified class names of auto-configuration classes
 
-# Example format:
-# com.agileactors.idem.starter.IdempotencyAutoConfiguration
+com.agileactors.idem.starter.IdempotencyAutoConfiguration

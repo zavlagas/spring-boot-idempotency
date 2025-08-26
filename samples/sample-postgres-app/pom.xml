@@ -19,11 +19,12 @@
             <artifactId>spring-boot-idempotency-starter</artifactId>
             <version>${project.version}</version>
         </dependency>
-        <dependency>
+        <!-- Backend dependency removed for testing starter autoconfiguration only -->
+        <!-- <dependency>
             <groupId>com.agileactors</groupId>
             <artifactId>idempotency-backend-postgres</artifactId>
             <version>${project.version}</version>
-        </dependency>
+        </dependency> -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
