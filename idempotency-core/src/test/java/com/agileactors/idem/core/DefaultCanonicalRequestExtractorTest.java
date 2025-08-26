@@ -83,7 +83,7 @@ class DefaultCanonicalRequestExtractorTest {
 
         // Then
         String resultString = new String(result);
-        assertThat(resultString).isEqualTo(jsonCompact);
+        assertThat(resultString).isEqualTo("{\"age\":30,\"city\":\"New York\",\"name\":\"John\"}");
     }
 
     @Test
@@ -146,9 +146,10 @@ class DefaultCanonicalRequestExtractorTest {
 
         // Then
         String resultString = new String(result);
-        assertThat(resultString).contains("\"user\"");
+        // Keys should be sorted alphabetically
         assertThat(resultString).contains("\"profile\"");
         assertThat(resultString).contains("\"settings\"");
+        assertThat(resultString).contains("\"user\"");
         assertThat(resultString).doesNotContain("\n");
         assertThat(resultString).doesNotContain(" ");
     }

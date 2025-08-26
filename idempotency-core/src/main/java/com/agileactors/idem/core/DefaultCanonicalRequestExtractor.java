@@ -4,11 +4,14 @@ import com.agileactors.idem.spec.CanonicalRequestExtractor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Iterator;
+import java.util.TreeMap;
 
 /**
  * Default implementation of {@link CanonicalRequestExtractor} that provides
@@ -98,12 +101,46 @@ public class DefaultCanonicalRequestExtractor implements CanonicalRequestExtract
             // Parse JSON to detect structure
             JsonNode jsonNode = objectMapper.readTree(jsonBytes);
             
+            // Create a new ObjectMapper specifically for canonical output
+            ObjectMapper canonicalMapper = new ObjectMapper();
+            canonicalMapper.disable(SerializationFeature.INDENT_OUTPUT);
+            
+            // Sort object keys to ensure consistent ordering
+            JsonNode sortedNode = sortJsonKeys(jsonNode);
+            
             // Re-serialize with consistent formatting
-            return objectMapper.writeValueAsBytes(jsonNode);
+            return canonicalMapper.writeValueAsBytes(sortedNode);
         } catch (IOException e) {
             // If JSON parsing fails, return raw bytes
             // This handles malformed JSON gracefully
             return jsonBytes;
+        }
+    }
+
+    /**
+     * Recursively sorts JSON object keys to ensure consistent ordering.
+     * 
+     * @param node the JSON node to sort
+     * @return a new JSON node with sorted keys
+     */
+    private JsonNode sortJsonKeys(JsonNode node) {
+        if (node.isObject()) {
+            ObjectNode objectNode = (ObjectNode) node;
+            TreeMap<String, JsonNode> sortedMap = new TreeMap<>();
+            
+            Iterator<String> fieldNames = objectNode.fieldNames();
+            while (fieldNames.hasNext()) {
+                String fieldName = fieldNames.next();
+                JsonNode fieldValue = objectNode.get(fieldName);
+                sortedMap.put(fieldName, sortJsonKeys(fieldValue));
+            }
+            
+            ObjectNode sortedNode = objectMapper.createObjectNode();
+            sortedMap.forEach(sortedNode::set);
+            return sortedNode;
+        } else {
+            // For arrays and primitive values, return as-is
+            return node;
         }
     }
 
