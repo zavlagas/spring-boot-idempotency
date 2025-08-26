@@ -11,27 +11,17 @@
     <groupId>com.agileactors</groupId>
     <artifactId>spring-boot-idempotency</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
     <name>spring-boot-idempotency</name>
-    <description>spring-boot-idempotency</description>
-    <url/>
-    <licenses>
-        <license/>
-    </licenses>
-    <developers>
-        <developer/>
-    </developers>
-    <scm>
-        <connection/>
-        <developerConnection/>
-        <tag/>
-        <url/>
-    </scm>
+    <description>Spring Boot Idempotency Framework</description>
+    
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring-cloud.version>2025.0.0</spring-cloud.version>
     </properties>
+    
     <!-- BOM imports only -->
     <dependencyManagement>
         <dependencies>
@@ -44,47 +34,17 @@
             </dependency>
         </dependencies>
     </dependencyManagement>
+    
     <modules>
+        <module>idempotency-spec</module>
+        <module>idempotency-core</module>
+        <module>idempotency-backend-postgres</module>
+        <module>idempotency-backend-redis</module>
+        <module>spring-boot-idempotency-starter</module>
+        <module>samples/sample-postgres-app</module>
+        <module>samples/sample-redis-app</module>
     </modules>
-    <dependencies>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-aspects</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-devtools</artifactId>
-            <scope>runtime</scope>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-data-jpa</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
+    
     <!-- Plugin versions -->
     <build>
         <pluginManagement>
@@ -101,6 +61,4 @@
             </plugins>
         </pluginManagement>
     </build>
-
-
 </project>
