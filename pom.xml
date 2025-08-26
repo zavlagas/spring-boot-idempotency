@@ -41,8 +41,6 @@
         <module>idempotency-backend-postgres</module>
         <module>idempotency-backend-redis</module>
         <module>spring-boot-idempotency-starter</module>
-        <module>samples/sample-postgres-app</module>
-        <module>samples/sample-redis-app</module>
     </modules>
     
     <!-- Plugin versions -->
