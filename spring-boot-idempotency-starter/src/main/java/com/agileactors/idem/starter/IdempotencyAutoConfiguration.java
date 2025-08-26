@@ -15,6 +15,7 @@ import com.agileactors.idem.spec.IdempotencyBackend;
 import com.agileactors.idem.spec.RequestHasher;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -99,6 +100,20 @@ public class IdempotencyAutoConfiguration {
         scheduler.setThreadNamePrefix("idempotency-heartbeat-");
         scheduler.initialize();
         return scheduler.getScheduledExecutor();
+    }
+
+    /**
+     * Provides the auto backend selector when backend is set to AUTO.
+     */
+    @Bean
+    @ConditionalOnProperty(
+        prefix = "idempotency",
+        name = "backend",
+        havingValue = "AUTO",
+        matchIfMissing = true
+    )
+    public AutoIdempotencyBackendSelector autoIdempotencyBackendSelector() {
+        return new AutoIdempotencyBackendSelector();
     }
 
     /**

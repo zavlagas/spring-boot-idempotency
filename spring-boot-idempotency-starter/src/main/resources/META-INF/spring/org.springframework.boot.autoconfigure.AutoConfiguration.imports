@@ -2,3 +2,4 @@
 # This file contains the fully qualified class names of auto-configuration classes
 
 com.agileactors.idem.starter.IdempotencyAutoConfiguration
+com.agileactors.idem.starter.AutoIdempotencyBackendSelector
