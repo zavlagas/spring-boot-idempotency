@@ -10,6 +10,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import javax.sql.DataSource;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Auto-configuration for PostgreSQL idempotency backend.
@@ -63,8 +65,7 @@ public class PostgresIdempotencyAutoConfiguration {
         Flyway flyway = Flyway.configure()
             .dataSource(dataSource)
             .locations("classpath:db/migration")
-            .placeholders("schema", properties.getSchema())
-            .placeholders("table", properties.getTable())
+            .placeholders(createPlaceholders(properties))
             .load();
         
         flyway.migrate();
@@ -92,5 +93,12 @@ public class PostgresIdempotencyAutoConfiguration {
         dataSource.setMaxLifetime(properties.getMaxLifetime());
         
         return dataSource;
+    }
+
+    private Map<String, String> createPlaceholders(PostgresIdempotencyProperties properties) {
+        Map<String, String> placeholders = new HashMap<>();
+        placeholders.put("schema", properties.getSchema());
+        placeholders.put("table", properties.getTable());
+        return placeholders;
     }
 }
