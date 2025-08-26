@@ -137,18 +137,21 @@ public class IdempotencyProperties {
      * Validates Redis backend configuration.
      */
     private void validateRedisConfiguration() {
-        // If redis.host is not explicitly configured, we need to ensure a RedisConnectionFactory is available
-        if (redisHost == null || redisHost.trim().isEmpty() || "localhost".equals(redisHost)) {
-            // Check if we can find a RedisConnectionFactory class to indicate host Redis availability
-            try {
-                Class.forName("org.springframework.data.redis.connection.RedisConnectionFactory");
-                // Host Redis is available, configuration is valid
-            } catch (ClassNotFoundException e) {
-                throw new IllegalStateException(
-                    "Redis backend requires either idempotency.redis.host to be explicitly set " +
-                    "or a host RedisConnectionFactory to be available. Neither condition is met."
-                );
-            }
+        // If redis.host is explicitly set to a non-localhost value, that's sufficient
+        if (redisHost != null && !redisHost.trim().isEmpty() && !"localhost".equals(redisHost.trim())) {
+            // Explicit host is set, configuration is valid
+            return;
+        }
+        
+        // If we're using localhost or no host, we need to ensure a RedisConnectionFactory is available
+        try {
+            Class.forName("org.springframework.data.redis.connection.RedisConnectionFactory");
+            // Host Redis is available, configuration is valid
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException(
+                "Redis backend requires either idempotency.redis.host to be explicitly set to a non-localhost value " +
+                "or a host RedisConnectionFactory to be available. Neither condition is met."
+            );
         }
     }
 

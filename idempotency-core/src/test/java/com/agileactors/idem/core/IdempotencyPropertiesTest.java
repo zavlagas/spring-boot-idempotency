@@ -243,7 +243,7 @@ class IdempotencyPropertiesTest {
         // When & Then: Should throw exception since RedisConnectionFactory is not available in core module
         assertThatThrownBy(() -> properties.validate())
             .isInstanceOf(IllegalStateException.class)
-            .hasMessage("Redis backend requires either idempotency.redis.host to be explicitly set " +
+            .hasMessage("Redis backend requires either idempotency.redis.host to be explicitly set to a non-localhost value " +
                 "or a host RedisConnectionFactory to be available. Neither condition is met.");
     }
 

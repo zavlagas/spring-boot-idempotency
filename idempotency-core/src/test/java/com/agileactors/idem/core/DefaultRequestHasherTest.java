@@ -184,7 +184,6 @@ class DefaultRequestHasherTest {
             .thenReturn("/api/users/{id}");
         when(request.getMethod()).thenReturn("POST");
         when(request.getContentType()).thenReturn("application/json");
-        when(request.getRequestURI()).thenReturn("/api/users/123");
 
         byte[] body = "{\"name\":\"John\"}".getBytes();
 
@@ -240,6 +239,5 @@ class DefaultRequestHasherTest {
         when(request.getContentType()).thenReturn(contentType);
         when(request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE))
             .thenReturn(pattern);
-        when(request.getRequestURI()).thenReturn(pattern != null ? pattern : "/fallback");
     }
 }

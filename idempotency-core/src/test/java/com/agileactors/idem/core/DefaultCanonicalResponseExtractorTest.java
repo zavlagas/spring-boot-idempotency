@@ -42,9 +42,6 @@ class DefaultCanonicalResponseExtractorTest {
         when(response.getHeaderNames()).thenReturn(Arrays.asList(
             "Connection", "Keep-Alive", "Transfer-Encoding", "Content-Type"
         ));
-        when(response.getHeaders("Connection")).thenReturn(Arrays.asList("keep-alive"));
-        when(response.getHeaders("Keep-Alive")).thenReturn(Arrays.asList("timeout=5, max=1000"));
-        when(response.getHeaders("Transfer-Encoding")).thenReturn(Arrays.asList("chunked"));
         when(response.getHeaders("Content-Type")).thenReturn(Arrays.asList("application/json"));
 
         // When
@@ -64,9 +61,6 @@ class DefaultCanonicalResponseExtractorTest {
         when(response.getHeaderNames()).thenReturn(Arrays.asList(
             "Proxy-Authenticate", "X-Forwarded-For", "X-Real-IP", "Content-Type"
         ));
-        when(response.getHeaders("Proxy-Authenticate")).thenReturn(Arrays.asList("Basic realm=\"proxy\""));
-        when(response.getHeaders("X-Forwarded-For")).thenReturn(Arrays.asList("192.168.1.1"));
-        when(response.getHeaders("X-Real-IP")).thenReturn(Arrays.asList("192.168.1.2"));
         when(response.getHeaders("Content-Type")).thenReturn(Arrays.asList("application/json"));
 
         // When
@@ -155,7 +149,6 @@ class DefaultCanonicalResponseExtractorTest {
     void shouldHandleEmptyHeaderNames() {
         // Given
         when(response.getHeaderNames()).thenReturn(Arrays.asList("", "Content-Type"));
-        when(response.getHeaders("")).thenReturn(Arrays.asList("value"));
         when(response.getHeaders("Content-Type")).thenReturn(Arrays.asList("application/json"));
 
         // When
@@ -170,7 +163,6 @@ class DefaultCanonicalResponseExtractorTest {
     void shouldHandleNullHeaderNames() {
         // Given
         when(response.getHeaderNames()).thenReturn(Arrays.asList(null, "Content-Type"));
-        when(response.getHeaders(null)).thenReturn(Arrays.asList("value"));
         when(response.getHeaders("Content-Type")).thenReturn(Arrays.asList("application/json"));
 
         // When
@@ -199,9 +191,6 @@ class DefaultCanonicalResponseExtractorTest {
         when(response.getHeaderNames()).thenReturn(Arrays.asList(
             "Connection", "Transfer-Encoding", "Proxy-Authenticate"
         ));
-        when(response.getHeaders("Connection")).thenReturn(Arrays.asList("keep-alive"));
-        when(response.getHeaders("Transfer-Encoding")).thenReturn(Arrays.asList("chunked"));
-        when(response.getHeaders("Proxy-Authenticate")).thenReturn(Arrays.asList("Basic realm=\"proxy\""));
 
         // When
         Map<String, List<String>> result = extractor.snapshotHeaders(response);

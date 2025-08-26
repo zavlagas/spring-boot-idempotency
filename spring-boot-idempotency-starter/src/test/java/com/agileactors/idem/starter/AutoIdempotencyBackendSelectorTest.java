@@ -25,7 +25,7 @@ class AutoIdempotencyBackendSelectorTest {
     @Test
     void shouldNotCreateSelectorWhenBackendExplicitlySet() {
         contextRunner
-            .withPropertyValues("idempotency.backend=REDIS")
+            .withPropertyValues("idempotency.backend=POSTGRES")
             .run(context -> {
                 assertThat(context).doesNotHaveBean(AutoIdempotencyBackendSelector.class);
             });
