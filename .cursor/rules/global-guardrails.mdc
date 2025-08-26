@@ -1,0 +1,30 @@
+---
+alwaysApply: true
+---
+Java 21, Spring Boot 3.5.5, Maven multi-module, groupId com.agileactors.
+
+Servlet MVC only (spring-webmvc). No fictional APIs. No TODOs/placeholders.
+
+Use application.properties (not YAML).
+
+Starter is Option B: umbrella starter + property switch; host app adds exactly one backend module; default idempotency.backend=auto.
+
+Core error contract only:
+
+400 IDEMPOTENCY_KEY_MISSING
+
+400 IDEMPOTENCY_PAYLOAD_MISMATCH
+
+425 (configurable) IDEMPOTENCY_IN_PROGRESS
+
+Response capture via ContentCachingRequestWrapper + ContentCachingResponseWrapper.
+
+Route pattern via HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE.
+
+Hashing: canonical JSON (sorted keys, UTF-8, LF line endings), SHA-256 bytes → hex.
+
+Storage limits: enforce max-body-bytes 1 MiB default; redact Authorization, Cookie, Set-Cookie.
+
+Tests first for each feature; MockMvc for web; Testcontainers for backends.
+
+Do not hallucinate
