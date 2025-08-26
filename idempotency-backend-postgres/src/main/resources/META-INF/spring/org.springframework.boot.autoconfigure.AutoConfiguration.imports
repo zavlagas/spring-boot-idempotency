@@ -1,0 +1,4 @@
+# Auto-configuration imports for PostgreSQL Idempotency Backend
+# This file contains the fully qualified class names of auto-configuration classes
+
+com.agileactors.idem.backend.postgres.PostgresIdempotencyAutoConfiguration
