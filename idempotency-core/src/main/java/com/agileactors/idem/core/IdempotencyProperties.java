@@ -3,6 +3,7 @@ package com.agileactors.idem.core;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
+import jakarta.annotation.PostConstruct;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
@@ -61,6 +62,95 @@ public class IdempotencyProperties {
 
     // Header redaction
     private String redactHeaders = "Authorization,Cookie,Set-Cookie";
+
+    /**
+     * Validates configuration properties after construction.
+     * 
+     * @throws IllegalStateException if configuration is invalid
+     */
+    @PostConstruct
+    public void validate() {
+        // Validate numeric ranges
+        if (ttlSeconds < 1) {
+            throw new IllegalStateException("idempotency.ttlSeconds must be >= 1, but was " + ttlSeconds);
+        }
+        
+        if (maxBodyBytes < 0) {
+            throw new IllegalStateException("idempotency.maxBodyBytes must be >= 0, but was " + maxBodyBytes);
+        }
+        
+        if (leaseHeartbeatSeconds < 1) {
+            throw new IllegalStateException("idempotency.leaseHeartbeatSeconds must be >= 1, but was " + leaseHeartbeatSeconds);
+        }
+        
+        // Validate HTTP status code range
+        if (inProgressHttpStatus < 400 || inProgressHttpStatus > 599) {
+            throw new IllegalStateException("idempotency.inProgressHttpStatus must be in range [400..599], but was " + inProgressHttpStatus);
+        }
+        
+        // Validate cleanup cron expression
+        if (cleanupEnabled && (cleanupCron == null || cleanupCron.trim().isEmpty())) {
+            throw new IllegalStateException("idempotency.cleanupCron must not be null or empty when cleanup is enabled");
+        }
+        
+        // Validate backend-specific configuration
+        validateBackendConfiguration();
+    }
+    
+    /**
+     * Validates backend-specific configuration requirements.
+     */
+    private void validateBackendConfiguration() {
+        switch (backend) {
+            case POSTGRES:
+                validatePostgresConfiguration();
+                break;
+            case REDIS:
+                validateRedisConfiguration();
+                break;
+            case AUTO:
+                // Auto mode doesn't require specific validation
+                break;
+        }
+    }
+    
+    /**
+     * Validates PostgreSQL backend configuration.
+     */
+    private void validatePostgresConfiguration() {
+        // If datasource.url is not provided, we need to ensure a host DataSource is available
+        if (datasourceUrl == null || datasourceUrl.trim().isEmpty()) {
+            // Check if we can find a DataSource class to indicate host DataSource availability
+            try {
+                Class.forName("javax.sql.DataSource");
+                // Host DataSource is available, configuration is valid
+            } catch (ClassNotFoundException e) {
+                throw new IllegalStateException(
+                    "PostgreSQL backend requires either idempotency.datasource.url to be set " +
+                    "or a host DataSource to be available. Neither condition is met."
+                );
+            }
+        }
+    }
+    
+    /**
+     * Validates Redis backend configuration.
+     */
+    private void validateRedisConfiguration() {
+        // If redis.host is not explicitly configured, we need to ensure a RedisConnectionFactory is available
+        if (redisHost == null || redisHost.trim().isEmpty() || "localhost".equals(redisHost)) {
+            // Check if we can find a RedisConnectionFactory class to indicate host Redis availability
+            try {
+                Class.forName("org.springframework.data.redis.connection.RedisConnectionFactory");
+                // Host Redis is available, configuration is valid
+            } catch (ClassNotFoundException e) {
+                throw new IllegalStateException(
+                    "Redis backend requires either idempotency.redis.host to be explicitly set " +
+                    "or a host RedisConnectionFactory to be available. Neither condition is met."
+                );
+            }
+        }
+    }
 
     // Getters and Setters
     public String getHeader() { return header; }
